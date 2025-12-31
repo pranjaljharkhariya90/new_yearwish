@@ -44,7 +44,6 @@
             -webkit-text-fill-color: transparent; animation: shine 3s linear infinite;
         }
 
-        /* Message Box with Video */
         #message-box { display: none; width: 90%; max-width: 450px; z-index: 10; }
         .letter-card {
             background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px);
@@ -76,8 +75,8 @@
     <div class="avatar" id="girl">👧🏻</div>
 
     <div id="timer-page">
-        <div id="timer">00:10</div>
-        <p style="letter-spacing: 5px; opacity: 0.4; font-size: 0.7rem;">FOR YOU...</p>
+        <div id="timer">01:00</div>
+        <p style="letter-spacing: 5px; opacity: 0.4; font-size: 0.7rem;">MEMORIES LOADING...</p>
     </div>
 
     <div id="celebration-ui" onclick="revealLetter()">
@@ -87,7 +86,7 @@
 
     <div id="message-box">
         <div class="letter-card">
-            <video id="myVideo" playsinline>
+            <video id="myVideo" playsinline webkit-playsinline>
                 <source src="our-video.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
@@ -96,19 +95,25 @@
     </div>
 
     <script>
-        let seconds = 10;
+        // TIMER SET TO 60 SECONDS (1 MINUTE)
+        let totalSeconds = 60; 
         const msg = "Thank you for making my 2025 a memorable. I will never forget this year. Thank you for coming into my life and making it better. Thank you for becoming my first love. I hope this year will be better than your previous years. You are still my little cutie princess.\n\nI love you.. I love you... I love you.";
 
         function countdown() {
-            if (seconds <= 0) {
+            if (totalSeconds <= 0) {
                 document.getElementById('timer-page').style.display = 'none';
                 document.getElementById('celebration-ui').style.display = 'block';
                 confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
                 setInterval(createHeart, 400);
                 return;
             }
-            document.getElementById('timer').textContent = `00:${seconds.toString().padStart(2, '0')}`;
-            seconds--;
+            
+            let mins = Math.floor(totalSeconds / 60);
+            let secs = totalSeconds % 60;
+            document.getElementById('timer').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            totalSeconds--;
             setTimeout(countdown, 1000);
         }
 
@@ -125,7 +130,6 @@
             document.getElementById('celebration-ui').style.display = 'none';
             document.getElementById('message-box').style.display = 'block';
             
-            // Start video
             const v = document.getElementById('myVideo');
             v.play();
 
